@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alpine Ascents | Mountaineering Guide</title>
+  <link rel="icon" type="image/svg+xml" href="./imajes/alpine-logo.svg">
+  <!-- Bootstrap 5.3.9 CDN stylesheet -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Alpine Ascents custom theme -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+  <div class="site-status-bar" aria-label="Website status">
+    <div class="site-status-group"><span>Visitors:</span><span class="site-status-value site-status-count"
+        id="count">0</span></div>
+  </div>
+  <!-- Navigation section start -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="./home.html">
+        <img src="./imajes/alpine-logo.svg" class="img-fluid" alt="Alpine Ascents">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav  ">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="./home.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./climbingstyles.html">Climbing Styles</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./gallery.html">Gallery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./history.html">History</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./safty.html">Safety</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./contact.html">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- Navigation section end -->
+
+  <main>
+    <!-- Main image slider section start -->
+    <section class="home-hero">
+      <div id="homeCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="0" class="active" aria-current="true"
+            aria-label="Mountain view one"></button>
+          <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="1"
+            aria-label="Mountain view two"></button>
+          <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="2"
+            aria-label="Mountain view three"></button>
+          <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="3"
+            aria-label="Mountain view four"></button>
+          <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="4"
+            aria-label="Mountain view five"></button>
+          <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="5"
+            aria-label="Mountain view six"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="./imajes/alpine-expedition.jpg" class="d-block w-100 hero-image"
+              alt="Mountain lake reflecting an alpine range">
+            <div class="carousel-caption hero-caption text-start">
+              <p class="section-label">Mountaineering guide</p>
+              <h1>Explore beyond limits</h1>
+              <p>Learn about climbing styles, mountain history, safety, and the people who make expeditions possible.
+              </p>
+              <a class="btn btn-success" href="climbingstyles.html">Explore climbing styles</a>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="./imajes/himalaya.jpg" class="d-block w-100 hero-image"
+              alt="Snow-covered Himalayan peaks beneath a cloudy sky">
+            <div class="carousel-caption hero-caption text-start">
+              <p class="section-label">Learn before you climb</p>
+              <h2>Knowledge is part of every expedition</h2>
+              <p>Understand terrain, preparation, shelter, and changing mountain conditions before setting out.</p>
+              <a class="btn btn-success" href="safty.html#hazards">Read safety guidelines</a>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="./imajes/climbers.jpg" class="d-block w-100 hero-image"
+              alt="Hikers walking toward snow-covered mountains">
+            <div class="carousel-caption hero-caption text-start">
+              <p class="section-label">Stories and records</p>
+              <h2>Discover the history of mountaineering</h2>
+              <p>Follow landmark expeditions and the achievements that changed climbing history.</p>
+              <a class="btn btn-success" href="history.html">Explore the timeline</a>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="./imajes/mount-everest.webp" class="d-block w-100 hero-image" alt="Mount Everest">
+            <div class="carousel-caption hero-caption text-start">
+              <p class="section-label">The world's highest summit</p>
+              <h2>Explore Mount Everest</h2>
+              <p>Learn how altitude, weather, local expertise, and teamwork shape high mountain expeditions.</p>
+              <a class="btn btn-success" href="history.html#records">Read mountain records</a>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="./imajes/k2-mountain.webp" class="d-block w-100 hero-image" alt="K2 Mountain">
+            <div class="carousel-caption hero-caption text-start">
+              <p class="section-label">The Karakoram</p>
+              <h2>Discover the K2 region</h2>
+              <p>Explore the mountains, climbers, and expedition stories of Pakistan's high ranges.</p>
+              <a class="btn btn-success" href="about.html#organizations">Find mountaineering clubs</a>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="./imajes/nanga-parbat.webp" class="d-block w-100 hero-image" alt="Nanga Parbat">
+            <div class="carousel-caption hero-caption text-start">
+              <p class="section-label">Mountains of Pakistan</p>
+              <h2>Learn about Nanga Parbat</h2>
+              <p>Read about mountaineering history and the people behind notable Himalayan expeditions.</p>
+              <a class="btn btn-success" href="history.html">Explore mountaineering history</a>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev"
+          aria-label="Previous slide">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next"
+          aria-label="Next slide">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+    <!-- Main image slider section end -->
+
+    <!-- Featured mountaineering cards section start -->
+    <section class="container py-5" id="expeditions">
+      <div class="section-heading">
+        <p class="section-label">Our learning paths</p>
+        <h2>Build knowledge before you climb</h2>
+        <p>Explore the skills, preparation, and teamwork involved in mountaineering before choosing a course or
+          expedition.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <article class="card info-card h-100">
+            <img src="./imajes/mount-everest.webp" class="card-img-top" alt="Mount Everest">
+            <div class="card-body">
+              <h3 class="h4 card-title">High-altitude expeditions</h3>
+              <p class="card-text">Long expeditions require careful acclimatization, weather planning, reliable
+                communication, and a team that can make conservative decisions. Routes are divided into stages so
+                climbers can manage effort and respond to changing conditions.</p>
+              <a href="history.html#records" class="btn btn-outline-success">See notable achievements</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="card info-card h-100">
+            <img src="./imajes/rock-climbing.jpg" class="card-img-top" alt="Traditional rock climbing">
+            <div class="card-body">
+              <h3 class="h4 card-title">Rock and alpine climbing</h3>
+              <p class="card-text">Climbers choose from traditional, sport, bouldering, ice, and alpine styles. Each
+                style has different terrain, equipment, and risk-management needs; instruction and practice with
+                qualified people are essential before attempting unfamiliar routes.</p>
+              <a href="climbingstyles.html" class="btn btn-outline-success">Compare climbing styles</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="card info-card h-100">
+            <img src="./imajes/style-alpine.webp" class="card-img-top" alt="Alpine climbing expedition">
+            <div class="card-body">
+              <h3 class="h4 card-title">Expedition planning</h3>
+              <p class="card-text">A responsible plan includes route research, local guidance, suitable shelter,
+                emergency contacts, weather checks, and a clear turnaround plan. Good preparation helps a team adapt
+                instead of pressing on when conditions become unsafe.</p>
+              <a href="climbingstyles.html#techniques" class="btn btn-outline-success">Read preparation guidance</a>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="section-heading mt-5">
+        <p class="section-label">Our climbs</p>
+        <h2>Explore mountain destinations</h2>
+        <p>Every range has its own landscape, culture, access requirements, and weather. Learn about a destination
+          before planning a visit.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <article class="card info-card h-100">
+            <img src="./imajes/k2-mountain.webp" class="card-img-top" alt="K2 Mountain in the Karakoram">
+            <div class="card-body">
+              <h3 class="h4 card-title">K2 and the Karakoram</h3>
+              <div class="trip-meta"><span class="trip-height">8,611 m</span><span class="trip-location">Pakistan-China
+                  border</span></div>
+              <p class="card-text">K2 rises to 8,611 metres in the Karakoram on the Pakistan-China border. The
+                surrounding region is known for extensive glaciers and high mountain terrain. Expeditions depend on
+                local knowledge, permits, careful planning, and teams prepared for remote conditions.</p>
+              <a href="history.html#records" class="btn btn-outline-success">Compare mountain records</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="card info-card h-100">
+            <img src="./imajes/nanga-parbat.webp" class="card-img-top" alt="Nanga Parbat in Pakistan">
+            <div class="card-body">
+              <h3 class="h4 card-title">Nanga Parbat</h3>
+              <div class="trip-meta"><span class="trip-height">8,126 m</span><span class="trip-location">Pakistan</span>
+              </div>
+              <p class="card-text">At 8,126 metres, Nanga Parbat is the ninth-highest mountain above sea level and part
+                of the western Himalaya in Pakistan. Its climbing history includes challenging routes and important
+                contributions from local guides and expedition teams.</p>
+              <a href="history.html" class="btn btn-outline-success">Read the history</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="card info-card h-100">
+            <img src="./imajes/denali.webp" class="card-img-top" alt="Denali in Alaska">
+            <div class="card-body">
+              <h3 class="h4 card-title">Denali</h3>
+              <div class="trip-meta"><span class="trip-height">6,190 m</span><span class="trip-location">Alaska,
+                  USA</span></div>
+              <p class="card-text">Denali is North America's highest peak, at 6,190 metres, in Alaska. Its high latitude
+                brings cold conditions and a mountain environment very different from the Himalaya. Learning about
+                regional weather, access, and local guidance is central to expedition planning.</p>
+              <a href="safty.html#hazards" class="btn btn-outline-success">Read safety guidance</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="card info-card h-100">
+            <img src="./imajes/mount-everest.webp" class="card-img-top" alt="Mount Everest in the Himalaya">
+            <div class="card-body">
+              <h3 class="h4 card-title">Mount Everest</h3>
+              <div class="trip-meta"><span class="trip-height">8,848.86 m</span><span class="trip-location">Nepal-China
+                  border</span></div>
+              <p class="card-text">Everest is the world's highest mountain above sea level. Its climbing history
+                includes many teams and local experts. High altitude affects how people plan, acclimatize, and manage
+                time; all visitors must follow current local permits and guidance.</p>
+              <a href="history.html#records" class="btn btn-outline-success">Read the mountain record</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="card info-card h-100">
+            <img src="./imajes/matterhorn.webp" class="card-img-top" alt="The Matterhorn in the Alps">
+            <div class="card-body">
+              <h3 class="h4 card-title">The Matterhorn</h3>
+              <div class="trip-meta"><span class="trip-height">4,478 m</span><span
+                  class="trip-location">Switzerland-Italy border</span></div>
+              <p class="card-text">The Matterhorn is a distinctive Alpine peak known for its pyramid-shaped profile. Its
+                routes involve serious alpine terrain, where appropriate training, weather awareness, route research,
+                and local knowledge matter.</p>
+              <a href="history.html" class="btn btn-outline-success">Explore climbing history</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="card info-card h-100">
+            <img src="./imajes/mont-blanc.webp" class="card-img-top" alt="Mont Blanc in the French Alps">
+            <div class="card-body">
+              <h3 class="h4 card-title">Mont Blanc</h3>
+              <div class="trip-meta"><span class="trip-height">About 4,807 m</span><span
+                  class="trip-location">France-Italy Alps</span></div>
+              <p class="card-text">Mont Blanc is the highest peak in the Alps. Routes and conditions vary by season, and
+                changing snow and weather can affect plans. Check current local information and use a qualified guide if
+                your experience calls for one.</p>
+              <a href="safty.html#hazards" class="btn btn-outline-success">Review safety guidance</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- Featured mountaineering cards section end -->
+
+    <!-- Why mountaineering knowledge matters section start -->
+    <section class="feature-band py-5">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7">
+            <p class="section-label">Learn responsibly</p>
+            <h2>Good decisions matter as much as strong legs</h2>
+            <p>Mountains can change quickly. This guide introduces the history, equipment, shelter, hazards, and
+              organizations behind mountaineering so readers can build knowledge before joining a course or guided trip.
+            </p>
+            <p>It is educational material, not a substitute for hands-on training, local advice, or current weather and
+              avalanche information.</p>
+            <a class="btn btn-light" href="safty.html#hazards">View general guidelines</a>
+          </div>
+          <div class="col-lg-5">
+            <img src="./imajes/climbers.jpg" class="img-fluid feature-image"
+              alt="A team of hikers travelling together in the mountains">
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Why mountaineering knowledge matters section end -->
+
+    <!-- Benefits of mountaineering section start -->
+    <section class="container py-5">
+      <div class="section-heading">
+        <p class="section-label">Why learn about mountaineering?</p>
+        <h2>More than reaching a summit</h2>
+        <p>Mountain experiences can build knowledge and connection, especially when people prepare carefully and travel
+          with respect.</p>
+      </div>
+      <div class="row g-4 text-center">
+        <div class="col-md-4">
+          <article class="text-panel h-100">
+            <h3 class="h4">Explore nature</h3>
+            <p>Learn about mountain environments, changing weather, glaciers, and the communities who live in these
+              regions. A thoughtful visit leaves places and trails in good condition for others.</p>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="text-panel h-100">
+            <h3 class="h4">Build teamwork</h3>
+            <p>Climbing and trekking depend on communication, shared planning, and looking after one another. Listening
+              to local expertise and respecting each person's limits are important parts of a strong team.</p>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="text-panel h-100">
+            <h3 class="h4">Keep learning</h3>
+            <p>Navigation, weather awareness, equipment care, and emergency preparation all improve with practice.
+              Qualified instruction and experience help people make more informed decisions outdoors.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- Benefits of mountaineering section end -->
+
+    <!-- Explore more sections start -->
+    <section class="container py-5">
+      <div class="section-heading">
+        <p class="section-label">Continue learning</p>
+        <h2>Explore the guide</h2>
+      </div>
+      <div class="row g-3">
+        <div class="col-sm-6 col-lg-3"><a class="topic-link" href="about.html#organizations">Clubs and organizations</a>
+        </div>
+        <div class="col-sm-6 col-lg-3"><a class="topic-link" href="history.html#records">Mountain records</a></div>
+        <div class="col-sm-6 col-lg-3"><a class="topic-link" href="gallery.html">Photos and videos</a></div>
+        <div class="col-sm-6 col-lg-3"><a class="topic-link" href="history.html#developments">Latest developments</a>
+        </div>
+      </div>
+    </section>
+    <!-- Explore more sections end -->
+  </main>
+
+  <!-- ================= FOOTER START ================= -->
+  <footer class="main-footer">
+
+    <section class="footer-connect" aria-labelledby="footer-connect-title">
+      <div class="container">
+        <div class="footer-connect-panel">
+          <div class="row align-items-center g-4">
+            <div class="col-6 col-lg-3">
+              <img src="./imajes/gallery-rope-team.jpg" class="footer-connect-image" alt="Climbing partners on a mountain route" loading="lazy">
+            </div>
+            <div class="col-12 col-lg-6 order-first order-lg-0 text-center">
+              <div class="footer-connect-copy">
+                <p class="footer-connect-eyebrow mb-2">Alpine Ascents | Mountain stories</p>
+                <h2 class="footer-connect-title" id="footer-connect-title">Find your next mountain moment.</h2>
+                <p class="footer-text">Explore climbing guides, expedition stories, and practical mountain-safety resources with Alpine Ascents.</p>
+                <a class="btn subscribe-btn" href="./contact.html">Plan Your Expedition</a>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <img src="./imajes/gallery-ridge-sunrise.jpg" class="footer-connect-image" alt="Sunrise over a high mountain ridge" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Footer Container -->
+    <div class="container py-5">
+
+      <!-- Bootstrap Grid: 4 Columns -->
+      <div class="row g-4">
+
+        <!-- Column 1: Website Introduction -->
+        <div class="col-lg-4 col-md-6">
+
+          <h2 class="footer-logo">
+            ALPINE <span>ASCENTS</span>
+          </h2>
+
+          <p class="footer-text">
+            Explore the beauty of mountains and discover
+            the spirit of adventure. Join us to experience
+            unforgettable mountain climbing journeys.
+          </p>
+
+          <!-- Social Media Links -->
+          <div class="social-links">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M13.4 21v-8h2.7l.4-3.1h-3.1V8.1c0-.9.3-1.5 1.5-1.5h1.7V3.8c-.8-.1-1.6-.2-2.4-.2-2.4 0-4.1 1.5-4.1 4.2v2.2H7.3v3h2.8v8z"/></svg>Facebook</a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.7" cy="6.4" r=".75" fill="currentColor" stroke="none"/></svg>Instagram</a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.5 7.6a2.8 2.8 0 0 0-2-2C17.7 5.1 12 5.1 12 5.1s-5.7 0-7.5.5a2.8 2.8 0 0 0-2 2A21 21 0 0 0 2 12a21 21 0 0 0 .5 4.4 2.8 2.8 0 0 0 2 2c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a2.8 2.8 0 0 0 2-2A21 21 0 0 0 22 12a21 21 0 0 0-.5-4.4Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>YouTube</a>
+          </div>
+
+        </div>
+
+
+        <!-- Column 2: Quick Links -->
+        <div class="col-lg-2 col-md-6">
+
+          <h4>Quick Links</h4>
+
+          <ul class="footer-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="climbingstyles.html">Climbing Styles</a></li>
+            <li><a href="safty.html">Safety</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+
+        </div>
+
+
+        <!-- Column 3: Explore -->
+        <div class="col-lg-2 col-md-6">
+
+          <h4>Explore More</h4>
+
+          <ul class="footer-links">
+            <li><a href="home.html">Mountain Adventures</a></li>
+            <li><a href="climbingstyles.html">Rock Climbing</a></li>
+            <li><a href="climbingstyles.html">Ice Climbing</a></li>
+            <li><a href="safty.html">Safety Planning</a></li>
+            <li><a href="history.html">Expedition History</a></li>
+            <li><a href="gallery.html">Adventure Gallery</a></li>
+          </ul>
+
+        </div>
+
+
+        <!-- Column 4: Contact Information -->
+        <div class="col-lg-4 col-md-6">
+
+          <h4>Contact Us</h4>
+
+          <p class="footer-text">
+            Email: <a href="mailto:abdullah.arin756@gmail.com">abdullah.arin756@gmail.com</a>
+          </p>
+
+          <p class="footer-text">
+            Phone: <a href="tel:+923001234567">+92 300 1234567</a>
+          </p>
+
+          <p class="footer-text">
+            Location: Karachi, Pakistan
+          </p>
+
+          <!-- Newsletter Form -->
+          <h5 class="mt-4">Join Our Adventure</h5>
+          <a class="btn subscribe-btn mt-2" href="contact.html">Plan Your Expedition</a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Copyright Section -->
+    <div class="footer-bottom">
+
+      <div class="container">
+
+        <div class="row py-3">
+
+          <div class="col-md-6 text-center text-md-start">
+            <p class="mb-0">
+              © 2026 Alpine Ascents. All Rights Reserved.
+            </p>
+          </div>
+
+          <div class="col-md-6 text-center text-md-end">
+            <p class="mb-0">
+              Explore Beyond Limits
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </footer>
+  <!-- ================= FOOTER END ================= -->
+
+
+
+
+</body>
+<script src="./js/site.js"></script>
+
+<!-- Bootstrap 5.3.9 CDN JavaScript bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
+</html>

@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mountaineering Gallery | Alpine Ascents</title>
+  <link rel="icon" type="image/svg+xml" href="./imajes/alpine-logo.svg">
+  <!-- Bootstrap 5.3.9 CDN stylesheet -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <!-- Alpine Ascents custom theme -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+  <div class="site-status-bar" aria-label="Website status">
+    <div class="site-status-group"><span>Visitors:</span><span class="site-status-value site-status-count" id="count">0</span></div>
+  </div>
+  <!-- Navigation section start -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="./home.html">
+        <img src="./imajes/alpine-logo.svg" class="img-fluid" alt="Alpine Ascents">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav  ">
+          <li class="nav-item">
+            <a class="nav-link" href="./home.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./climbingstyles.html">Climbing Styles</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="./gallery.html">Gallery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./history.html">History</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./safty.html">Safety</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./contact.html">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- Navigation section end -->
+
+  <main>
+    <!-- Gallery introduction section start -->
+    <section class="page-hero gallery-hero">
+      <!-- Muted background video can be paused with the control below. -->
+      <video class="page-hero-video" id="galleryHeroVideo" autoplay muted loop playsinline preload="metadata"
+        poster="./imajes/alpine-expedition.jpg" aria-hidden="true" tabindex="-1">
+        <source src="./video/united-we-climb.mp4" type="video/mp4">
+      </video>
+      <div class="container page-hero-content">
+        <p class="section-label">Visual gallery</p>
+        <h1>Stories from the mountains</h1>
+        <p>Photographs help tell the story; captions add context about terrain, teamwork, and preparation.</p>
+      </div>
+      <button class="hero-video-toggle btn btn-light rounded-circle" id="galleryHeroVideoToggle" type="button"
+        aria-controls="galleryHeroVideo" aria-label="Pause background video">Pause</button>
+    </section>
+    <!-- Gallery introduction section end -->
+
+    <!-- Filterable gallery cards section start -->
+    <section class="container py-5">
+      <div class="section-heading">
+        <p class="section-label">Photo journal</p>
+        <h2>Capture the adventure</h2>
+        <p>Choose a category to explore. Each card includes a short explanation, not only an image.</p>
+      </div>
+      <div class="gallery-filters d-flex flex-wrap gap-2 mb-4" aria-label="Filter gallery">
+        <button class="btn btn-success" type="button" data-gallery-filter="all">All</button>
+        <button class="btn btn-outline-success" type="button" data-gallery-filter="mountains">Mountains</button>
+        <button class="btn btn-outline-success" type="button" data-gallery-filter="climbing">Climbing</button>
+        <button class="btn btn-outline-success" type="button" data-gallery-filter="expeditions">Expeditions</button>
+        <button class="btn btn-outline-success" type="button" data-gallery-filter="camping">Camping</button>
+      </div>
+      <div class="row g-4" id="gallery-grid">
+        <div class="col-md-6 col-lg-4 gallery-item" data-category="mountains">
+          <article class="card info-card h-100">
+            <img src="./imajes/himalaya.jpg" class="card-img-top gallery-image" alt="Snowy Himalayan mountain range">
+            <div class="card-body">
+              <h3 class="h5">A changing mountain landscape</h3>
+              <p class="card-text">Mountain weather and light can change quickly. Before travelling, compare current
+                forecasts with local advice and keep enough time to return safely.</p>
+              <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="modal"
+                data-bs-target="#galleryModal" data-image="./imajes/himalaya.jpg"
+                data-caption="Snow-covered Himalayan mountain range">View image</button>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-item" data-category="climbing">
+          <article class="card info-card h-100">
+            <img src="./imajes/rock-climbing.jpg" class="card-img-top gallery-image" alt="Climber on a rocky route">
+            <div class="card-body">
+              <h3 class="h5">Rock climbing requires teamwork</h3>
+              <p class="card-text">Partners communicate throughout a climb and check that their equipment and systems
+                are appropriate. Learn these practices in a supervised class before trying a new route.</p>
+              <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="modal"
+                data-bs-target="#galleryModal" data-image="./imajes/rock-climbing.jpg"
+                data-caption="Climber on a rocky route">View image</button>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-item" data-category="expeditions">
+          <article class="card info-card h-100">
+            <img src="./imajes/style-alpine.webp" class="card-img-top gallery-image"
+              alt="Climbers on an alpine expedition">
+            <div class="card-body">
+              <h3 class="h5">Expeditions are shared work</h3>
+              <p class="card-text">Route planning, food, transport, local knowledge, and camp routines are shared across
+                a team. Recognizing everyone's contribution gives a more complete picture of an expedition.</p>
+              <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="modal"
+                data-bs-target="#galleryModal" data-image="./imajes/style-alpine.webp"
+                data-caption="An alpine expedition team">View image</button>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-item" data-category="camping">
+          <article class="card info-card h-100">
+            <img src="./imajes/snow-camp.jpg" class="card-img-top gallery-image" alt="Shelter at a mountain camp">
+            <div class="card-body">
+              <h3 class="h5">A well-planned camp</h3>
+              <p class="card-text">Shelter should match the forecast and location. Avoid exposed hazards, follow local
+                camping rules, and pack out waste to reduce impact on fragile environments.</p>
+              <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="modal"
+                data-bs-target="#galleryModal" data-image="./imajes/snow-camp.jpg"
+                data-caption="Shelter at a mountain camp">View image</button>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-item" data-category="mountains">
+          <article class="card info-card h-100">
+            <img src="./imajes/k2-mountain.webp" class="card-img-top gallery-image" alt="K2 Mountain">
+            <div class="card-body">
+              <h3 class="h5">Respect the places we visit</h3>
+              <p class="card-text">Mountain landscapes are homes and workplaces as well as destinations. Follow local
+                access guidance, respect cultural sites, and leave the area as undisturbed as possible.</p>
+              <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="modal"
+                data-bs-target="#galleryModal" data-image="./imajes/k2-mountain.webp" data-caption="K2 Mountain">View
+                image</button>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-item" data-category="expeditions">
+          <article class="card info-card h-100">
+            <img src="./imajes/history-everest-1953.webp" class="card-img-top gallery-image"
+              alt="Historic Everest expedition">
+            <div class="card-body">
+              <h3 class="h5">Preparation before the summit</h3>
+              <p class="card-text">A summit is only one part of a journey. Acclimatization, weather windows, team
+                wellbeing, and the descent all belong in the plan from the beginning.</p>
+              <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="modal"
+                data-bs-target="#galleryModal" data-image="./imajes/history-everest-1953.webp"
+                data-caption="Historic Everest expedition">View image</button>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-item" data-category="mountains">
+          <article class="card info-card h-100">
+            <img src="./imajes/gallery-ridge-sunrise.jpg" class="card-img-top gallery-image" alt="A lone hiker on an alpine ridge at sunrise">
+            <div class="card-body">
+              <h3 class="h5">Sunrise on the ridge</h3>
+              <p class="card-text">Early starts can bring cold, darkness, and changing weather. Plan the route and timing with a qualified local leader.</p>
+              <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="modal"
+                data-bs-target="#galleryModal" data-image="./imajes/gallery-ridge-sunrise.jpg"
+                data-caption="A lone hiker on an alpine ridge at sunrise">View image</button>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-item" data-category="mountains">
+          <article class="card info-card h-100">
+            <img src="./imajes/gallery-glacier-route.jpg" class="card-img-top gallery-image" alt="A long glacier winding through alpine peaks">
+            <div class="card-body">
+              <h3 class="h5">Across the glacier</h3>
+              <p class="card-text">Glacier travel requires specialist training, suitable equipment, and current knowledge of route conditions.</p>
+              <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="modal"
+                data-bs-target="#galleryModal" data-image="./imajes/gallery-glacier-route.jpg"
+                data-caption="A long glacier winding through alpine peaks">View image</button>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-item" data-category="expeditions">
+          <article class="card info-card h-100">
+            <img src="./imajes/gallery-rope-team.jpg" class="card-img-top gallery-image" alt="Climbing team moving across a snowy mountain slope">
+            <div class="card-body">
+              <h3 class="h5">Roped together</h3>
+              <p class="card-text">Partners rely on communication and practiced systems. Learn rope skills with qualified instructors before using them outdoors.</p>
+              <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="modal"
+                data-bs-target="#galleryModal" data-image="./imajes/gallery-rope-team.jpg"
+                data-caption="Climbing team moving across a snowy mountain slope">View image</button>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-item" data-category="climbing">
+          <article class="card info-card h-100">
+            <img src="./imajes/gallery-bouldering.jpg" class="card-img-top gallery-image" alt="Climber on a pale rock face">
+            <div class="card-body">
+              <h3 class="h5">Bouldering practice</h3>
+              <p class="card-text">Choose problems that suit your experience, check landing areas, and use pads and attentive spotters when appropriate.</p>
+              <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="modal"
+                data-bs-target="#galleryModal" data-image="./imajes/gallery-bouldering.jpg"
+                data-caption="Climber on a pale rock face">View image</button>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-item" data-category="climbing">
+          <article class="card info-card h-100">
+            <img src="./imajes/gallery-ice-climbing.jpg" class="card-img-top gallery-image" alt="Ice climber ascending a frozen waterfall">
+            <div class="card-body">
+              <h3 class="h5">Frozen waterfall</h3>
+              <p class="card-text">Ice changes with temperature and weather. Learn specialist techniques and assess conditions with an experienced guide.</p>
+              <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="modal"
+                data-bs-target="#galleryModal" data-image="./imajes/gallery-ice-climbing.jpg"
+                data-caption="Ice climber ascending a frozen waterfall">View image</button>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-item" data-category="camping">
+          <article class="card info-card h-100">
+            <img src="./imajes/gallery-high-camp.jpg" class="card-img-top gallery-image" alt="A tent at dusk in a high alpine valley">
+            <div class="card-body">
+              <h3 class="h5">A quiet high camp</h3>
+              <p class="card-text">Select campsites with local guidance, prepare for overnight conditions, and leave the area clean.</p>
+              <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="modal"
+                data-bs-target="#galleryModal" data-image="./imajes/gallery-high-camp.jpg"
+                data-caption="A tent at dusk in a high alpine valley">View image</button>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-item" data-category="mountains">
+          <article class="card info-card h-100">
+            <img src="./imajes/gallery-weather-window.jpg" class="card-img-top gallery-image" alt="Cloud-covered mountain peaks">
+            <div class="card-body">
+              <h3 class="h5">Watching the weather</h3>
+              <p class="card-text">Forecasts are only one part of a plan. Keep checking local conditions and be ready to change or turn back.</p>
+              <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="modal"
+                data-bs-target="#galleryModal" data-image="./imajes/gallery-weather-window.jpg"
+                data-caption="Cloud-covered mountain peaks">View image</button>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-item" data-category="mountains">
+          <article class="card info-card h-100">
+            <img src="./imajes/gallery-stewardship.jpg" class="card-img-top gallery-image" alt="Green mountain valley and forested slopes">
+            <div class="card-body">
+              <h3 class="h5">Care for the valley</h3>
+              <p class="card-text">Respect local access guidance, pack out waste, and help protect mountain habitats for the communities and wildlife that depend on them.</p>
+              <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="modal"
+                data-bs-target="#galleryModal" data-image="./imajes/gallery-stewardship.jpg"
+                data-caption="Green mountain valley and forested slopes">View image</button>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-item" data-category="expeditions">
+          <article class="card info-card h-100">
+            <img src="./imajes/gallery-summit-team.jpg" class="card-img-top gallery-image" alt="Climbers crossing a snowy summit ridge">
+            <div class="card-body">
+              <h3 class="h5">A team at the summit</h3>
+              <p class="card-text">A summit is one moment in a longer journey. Team wellbeing, conditions, and a safe descent matter just as much.</p>
+              <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="modal"
+                data-bs-target="#galleryModal" data-image="./imajes/gallery-summit-team.jpg"
+                data-caption="Climbers crossing a snowy summit ridge">View image</button>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-item" data-category="camping">
+          <article class="card info-card h-100">
+            <img src="./imajes/gallery-night-camp.jpg" class="card-img-top gallery-image" alt="Expedition tents under a moonlit mountain sky">
+            <div class="card-body">
+              <h3 class="h5">Camp after sunset</h3>
+              <p class="card-text">Carry the layers and emergency supplies you may need overnight, and choose a sheltered site away from obvious hazards.</p>
+              <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="modal"
+                data-bs-target="#galleryModal" data-image="./imajes/gallery-night-camp.jpg"
+                data-caption="Expedition tents under a moonlit mountain sky">View image</button>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-item" data-category="climbing">
+          <article class="card info-card h-100">
+            <img src="./imajes/gallery-rock-wall.jpg" class="card-img-top gallery-image" alt="Rock climber on a steep face above a valley">
+            <div class="card-body">
+              <h3 class="h5">On the rock wall</h3>
+              <p class="card-text">Route choice, rock quality, protection, and partner communication all deserve careful attention on a climb.</p>
+              <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="modal"
+                data-bs-target="#galleryModal" data-image="./imajes/gallery-rock-wall.jpg"
+                data-caption="Rock climber on a steep face above a valley">View image</button>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-item" data-category="mountains">
+          <article class="card info-card h-100">
+            <img src="./imajes/gallery-glacier-lake.jpg" class="card-img-top gallery-image" alt="Glacial lake beneath snow-capped peaks">
+            <div class="card-body">
+              <h3 class="h5">Where the glacier meets the lake</h3>
+              <p class="card-text">Mountain landscapes are fragile. Stay on permitted routes and follow local guidance around water and wildlife.</p>
+              <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="modal"
+                data-bs-target="#galleryModal" data-image="./imajes/gallery-glacier-lake.jpg"
+                data-caption="Glacial lake beneath snow-capped peaks">View image</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- Filterable gallery cards section end -->
+
+    <!-- Educational video links section start -->
+    <section class="feature-band py-5">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-8">
+            <p class="section-label">Keep learning</p>
+            <h2>Related videos and learning resources</h2>
+            <p>Look for current instructional material from recognized climbing organizations and qualified educators.
+              Video is a useful introduction, but it cannot replace practical instruction or local guidance.</p>
+          </div>
+          <div class="col-lg-4 d-flex flex-column gap-2">
+            <a class="btn btn-outline-success"
+              href="https://www.youtube.com/results?search_query=mountaineering+basics+and+safety" target="_blank"
+              rel="noopener noreferrer">Find mountaineering safety videos</a>
+            <a class="btn btn-outline-success"
+              href="https://www.youtube.com/results?search_query=mountaineering+history+documentary" target="_blank"
+              rel="noopener noreferrer">Find mountain history videos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Educational video links section end -->
+
+    <!-- Image preview modal section start -->
+    <div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="galleryModalTitle">Mountain photograph</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <!-- Image preview modal section end -->
+          <div class="modal-body">
+            <img id="galleryModalImage" class="img-fluid rounded" src="./imajes/himalaya.jpg" alt="">
+            <p class="mt-3 mb-0" id="galleryModalCaption"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- ================= FOOTER START ================= -->
+  <footer class="main-footer">
+
+    <section class="footer-connect" aria-labelledby="footer-connect-title">
+      <div class="container">
+        <div class="footer-connect-panel">
+          <div class="row align-items-center g-4">
+            <div class="col-6 col-lg-3">
+              <img src="./imajes/gallery-rope-team.jpg" class="footer-connect-image" alt="Climbing partners on a mountain route" loading="lazy">
+            </div>
+            <div class="col-12 col-lg-6 order-first order-lg-0 text-center">
+              <div class="footer-connect-copy">
+                <p class="footer-connect-eyebrow mb-2">Alpine Ascents | Mountain stories</p>
+                <h2 class="footer-connect-title" id="footer-connect-title">Find your next mountain moment.</h2>
+                <p class="footer-text">Explore climbing guides, expedition stories, and practical mountain-safety resources with Alpine Ascents.</p>
+                <a class="btn subscribe-btn" href="./contact.html">Plan Your Expedition</a>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <img src="./imajes/gallery-ridge-sunrise.jpg" class="footer-connect-image" alt="Sunrise over a high mountain ridge" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Footer Container -->
+    <div class="container py-5">
+
+      <!-- Bootstrap Grid: 4 Columns -->
+      <div class="row g-4">
+
+        <!-- Column 1: Website Introduction -->
+        <div class="col-lg-4 col-md-6">
+
+          <h2 class="footer-logo">
+            ALPINE <span>ASCENTS</span>
+          </h2>
+
+          <p class="footer-text">
+            Explore the beauty of mountains and discover
+            the spirit of adventure. Join us to experience
+            unforgettable mountain climbing journeys.
+          </p>
+
+          <!-- Social Media Links -->
+          <div class="social-links">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M13.4 21v-8h2.7l.4-3.1h-3.1V8.1c0-.9.3-1.5 1.5-1.5h1.7V3.8c-.8-.1-1.6-.2-2.4-.2-2.4 0-4.1 1.5-4.1 4.2v2.2H7.3v3h2.8v8z"/></svg>Facebook</a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.7" cy="6.4" r=".75" fill="currentColor" stroke="none"/></svg>Instagram</a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.5 7.6a2.8 2.8 0 0 0-2-2C17.7 5.1 12 5.1 12 5.1s-5.7 0-7.5.5a2.8 2.8 0 0 0-2 2A21 21 0 0 0 2 12a21 21 0 0 0 .5 4.4 2.8 2.8 0 0 0 2 2c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a2.8 2.8 0 0 0 2-2A21 21 0 0 0 22 12a21 21 0 0 0-.5-4.4Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>YouTube</a>
+          </div>
+
+        </div>
+
+
+        <!-- Column 2: Quick Links -->
+        <div class="col-lg-2 col-md-6">
+
+          <h4>Quick Links</h4>
+
+          <ul class="footer-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="climbingstyles.html">Climbing Styles</a></li>
+            <li><a href="safty.html">Safety</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+
+        </div>
+
+
+        <!-- Column 3: Explore -->
+        <div class="col-lg-2 col-md-6">
+
+          <h4>Explore More</h4>
+
+          <ul class="footer-links">
+            <li><a href="home.html">Mountain Adventures</a></li>
+            <li><a href="climbingstyles.html">Rock Climbing</a></li>
+            <li><a href="climbingstyles.html">Ice Climbing</a></li>
+            <li><a href="safty.html">Safety Planning</a></li>
+            <li><a href="history.html">Expedition History</a></li>
+            <li><a href="gallery.html">Adventure Gallery</a></li>
+          </ul>
+
+        </div>
+
+
+        <!-- Column 4: Contact Information -->
+        <div class="col-lg-4 col-md-6">
+
+          <h4>Contact Us</h4>
+
+          <p class="footer-text">
+            Email: <a href="mailto:abdullah.arin756@gmail.com">abdullah.arin756@gmail.com</a>
+          </p>
+
+          <p class="footer-text">
+            Phone: <a href="tel:+923001234567">+92 300 1234567</a>
+          </p>
+
+          <p class="footer-text">
+            Location: Karachi, Pakistan
+          </p>
+
+          <!-- Newsletter Form -->
+          <h5 class="mt-4">Join Our Adventure</h5>
+          <a class="btn subscribe-btn mt-2" href="contact.html">Plan Your Expedition</a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Copyright Section -->
+    <div class="footer-bottom">
+
+      <div class="container">
+
+        <div class="row py-3">
+
+          <div class="col-md-6 text-center text-md-start">
+            <p class="mb-0">
+              © 2026 Alpine Ascents. All Rights Reserved.
+            </p>
+          </div>
+
+          <div class="col-md-6 text-center text-md-end">
+            <p class="mb-0">
+              Explore Beyond Limits
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </footer>
+  <!-- ================= FOOTER END ================= -->
+
+  <!-- Bootstrap 5.3.9 CDN JavaScript bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+    crossorigin="anonymous"></script>
+  <script src="./js/site.js"></script>
+</body>
+
+</html>

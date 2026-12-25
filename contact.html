@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact and Mountain Map | Alpine Ascents</title>
+    <link rel="icon" type="image/svg+xml" href="./imajes/alpine-logo.svg">
+    <!-- Bootstrap 5.3.9 CDN stylesheet -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <!-- Alpine Ascents custom theme -->
+    <link rel="stylesheet" href="./css/style.css">
+    <!-- Leaflet map stylesheet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  </head>
+  <body>
+  <div class="site-status-bar" aria-label="Website status">
+    <div class="site-status-group"><span>Visitors:</span><span class="site-status-value site-status-count" id="count">0</span></div>
+  </div>
+  <!-- Navigation section start -->
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="./home.html">
+        <img src="./imajes/alpine-logo.svg" class="img-fluid" alt="Alpine Ascents">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav  ">
+        <li class="nav-item">
+          <a class="nav-link" href="./home.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="./climbingstyles.html">Climbing Styles</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="./gallery.html">Gallery</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="./history.html">History</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="./about.html">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="./safty.html">Safety</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="./contact.html">Contact</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+    <!-- Navigation section end -->
+
+<main>
+    <!-- Contact page introduction section start -->
+    <section class="page-hero contact-hero">
+        <div class="container page-hero-content">
+            <p class="section-label">Contact and inquiry</p>
+            <h1>Plan your next learning step</h1>
+            <p>Ask a question about the guide, suggest a resource, or find a local mountaineering organization.</p>
+        </div>
+    </section>
+    <!-- Contact page introduction section end -->
+
+    <!-- Contact details and inquiry form section start -->
+    <section class="container py-5">
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <div class="contact-panel h-100">
+                    <p class="section-label">Get in touch</p>
+                    <h2>Contact information</h2>
+                    <p>Use the contact details below for general questions. Replace the sample email and phone with your own details before publishing the site.</p>
+                    <p><strong>Email:</strong> <a href="mailto:abdullah.arin756@gmail.com">abdullah.arin756@gmail.com</a></p>
+                    <p><strong>Phone:</strong> <a href="tel:+923001234567">+92 300 1234567</a></p>
+                    <p><strong>Location:</strong> Karachi, Pakistan</p>
+                    <p class="mb-0">For a real expedition, contact a qualified local guide or mountaineering organization and check current conditions for the route.</p>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="text-panel">
+                    <h2 class="h3">Send an inquiry</h2>
+                    <p>Submitting this form opens your email app with the message filled in. This static site does not store or send form data to a server.</p>
+                    <form id="contact-form">
+                        <div class="mb-3">
+                            <label class="form-label" for="contact-name">Full name</label>
+                            <input class="form-control" id="contact-name" name="name" type="text" autocomplete="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="contact-email">Email address</label>
+                            <input class="form-control" id="contact-email" name="email" type="email" autocomplete="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="contact-subject">Subject</label>
+                            <input class="form-control" id="contact-subject" name="subject" type="text" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="contact-message">Message</label>
+                            <textarea class="form-control" id="contact-message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button class="btn btn-success" type="submit">Open email to send</button>
+                        <p id="contact-status" class="mt-3 mb-0" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact details and inquiry form section end -->
+
+    <!-- Leaflet map section start -->
+    <section class="feature-band py-5">
+        <div class="container">
+            <div class="section-heading">
+                <p class="section-label">Find the area</p>
+                <h2>Map and mountain locations</h2>
+                <p>This map starts at the example contact location in Karachi and can also show your current location when you allow browser access.</p>
+            </div>
+            <div class="map-frame" id="map" role="region" aria-label="Map showing the visitor's location">
+            </div>
+        </div>
+    </section>
+    <!-- Leaflet map section end -->
+</main>
+     <!-- ================= FOOTER START ================= -->
+<footer class="main-footer">
+
+    <section class="footer-connect" aria-labelledby="footer-connect-title">
+      <div class="container">
+        <div class="footer-connect-panel">
+          <div class="row align-items-center g-4">
+            <div class="col-6 col-lg-3">
+              <img src="./imajes/gallery-rope-team.jpg" class="footer-connect-image" alt="Climbing partners on a mountain route" loading="lazy">
+            </div>
+            <div class="col-12 col-lg-6 order-first order-lg-0 text-center">
+              <div class="footer-connect-copy">
+                <p class="footer-connect-eyebrow mb-2">Alpine Ascents | Mountain stories</p>
+                <h2 class="footer-connect-title" id="footer-connect-title">Find your next mountain moment.</h2>
+                <p class="footer-text">Explore climbing guides, expedition stories, and practical mountain-safety resources with Alpine Ascents.</p>
+                <a class="btn subscribe-btn" href="./contact.html">Plan Your Expedition</a>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <img src="./imajes/gallery-ridge-sunrise.jpg" class="footer-connect-image" alt="Sunrise over a high mountain ridge" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Footer Container -->
+    <div class="container py-5">
+
+        <!-- Bootstrap Grid: 4 Columns -->
+        <div class="row g-4">
+
+            <!-- Column 1: Website Introduction -->
+            <div class="col-lg-4 col-md-6">
+
+                <h2 class="footer-logo">
+                    ALPINE <span>ASCENTS</span>
+                </h2>
+
+                <p class="footer-text">
+                    Explore the beauty of mountains and discover
+                    the spirit of adventure. Join us to experience
+                    unforgettable mountain climbing journeys.
+                </p>
+
+                <!-- Social Media Links -->
+                <div class="social-links">
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M13.4 21v-8h2.7l.4-3.1h-3.1V8.1c0-.9.3-1.5 1.5-1.5h1.7V3.8c-.8-.1-1.6-.2-2.4-.2-2.4 0-4.1 1.5-4.1 4.2v2.2H7.3v3h2.8v8z"/></svg>Facebook</a>
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.7" cy="6.4" r=".75" fill="currentColor" stroke="none"/></svg>Instagram</a>
+                    <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.5 7.6a2.8 2.8 0 0 0-2-2C17.7 5.1 12 5.1 12 5.1s-5.7 0-7.5.5a2.8 2.8 0 0 0-2 2A21 21 0 0 0 2 12a21 21 0 0 0 .5 4.4 2.8 2.8 0 0 0 2 2c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a2.8 2.8 0 0 0 2-2A21 21 0 0 0 22 12a21 21 0 0 0-.5-4.4Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>YouTube</a>
+                </div>
+
+            </div>
+
+
+            <!-- Column 2: Quick Links -->
+            <div class="col-lg-2 col-md-6">
+
+                <h4>Quick Links</h4>
+
+                <ul class="footer-links">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="climbingstyles.html">Climbing Styles</a></li>
+                    <li><a href="safty.html">Safety</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+
+            </div>
+
+
+            <!-- Column 3: Explore -->
+            <div class="col-lg-2 col-md-6">
+
+                <h4>Explore More</h4>
+
+                <ul class="footer-links">
+                    <li><a href="home.html">Mountain Adventures</a></li>
+                    <li><a href="climbingstyles.html">Rock Climbing</a></li>
+                    <li><a href="climbingstyles.html">Ice Climbing</a></li>
+                    <li><a href="safty.html">Safety Planning</a></li>
+                    <li><a href="history.html">Expedition History</a></li>
+                    <li><a href="gallery.html">Adventure Gallery</a></li>
+                </ul>
+
+            </div>
+
+
+            <!-- Column 4: Contact Information -->
+            <div class="col-lg-4 col-md-6">
+
+                <h4>Contact Us</h4>
+
+                <p class="footer-text">
+                    Email: <a href="mailto:abdullah.arin756@gmail.com">abdullah.arin756@gmail.com</a>
+                </p>
+
+                <p class="footer-text">
+                    Phone: <a href="tel:+923001234567">+92 300 1234567</a>
+                </p>
+
+                <p class="footer-text">
+                    Location: Karachi, Pakistan
+                </p>
+
+                <!-- Newsletter Form -->
+                <h5 class="mt-4">Join Our Adventure</h5>
+                <a class="btn subscribe-btn mt-2" href="contact.html">Plan Your Expedition</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Copyright Section -->
+    <div class="footer-bottom">
+
+        <div class="container">
+
+            <div class="row py-3">
+
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">
+                        © 2026 Alpine Ascents. All Rights Reserved.
+                    </p>
+                </div>
+
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">
+                        Explore Beyond Limits
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+<!-- ================= FOOTER END ================= -->
+
+    <!-- Bootstrap 5.3.9 CDN JavaScript bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script>
+        (function () {
+            var defaultLatitude = 24.8607;
+            var defaultLongitude = 67.0011;
+            var map = L.map("map").setView([defaultLatitude, defaultLongitude], 13);
+
+            L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+
+            L.marker([defaultLatitude, defaultLongitude])
+                .addTo(map)
+                .bindPopup("Karachi, Pakistan")
+                .openPopup();
+
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function (position) {
+                        var latitude = position.coords.latitude;
+                        var longitude = position.coords.longitude;
+
+                        map.setView([latitude, longitude], 13);
+                        L.marker([latitude, longitude])
+                            .addTo(map)
+                            .bindPopup("Your current location")
+                            .openPopup();
+                    },
+                    function () {
+                        // Karachi remains displayed if location access is denied.
+                    },
+                    { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+                );
+            }
+        }());
+    </script>
+    <script src="./js/site.js"></script>
+  </body>
+</html>

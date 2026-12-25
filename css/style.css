@@ -1,0 +1,831 @@
+/* Main colors follow the Alpine Ascents design theme */
+:root {
+    --alpine-navy: #071827;
+    --alpine-green: #176b5b;
+    --alpine-green-dark: #123f36;
+    --alpine-snow: #ffffff;
+    --alpine-sky: #69c5ef;
+    --alpine-paper: #f0ede8;
+    --alpine-ink: #26342f;
+    --alpine-gold: #d6a85f;
+}
+
+/* Basic page appearance */
+body {
+    background-color: var(--alpine-paper);
+    padding-bottom: 3.5rem;
+    color: var(--alpine-ink);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+    animation: fadeIn 0.7s ease-in;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--alpine-green-dark);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+a {
+    color: var(--alpine-green-dark);
+}
+
+a:hover,
+a:focus {
+    color: #a56d17;
+}
+
+/* Shared navigation bar */
+.navbar {
+    background-color: var(--alpine-green) !important;
+    padding: 0.6rem 1rem;
+}
+
+.navbar-brand img {
+    width: 205px;
+    height: auto;
+}
+
+.navbar .nav-link {
+    color: var(--alpine-snow);
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus,
+.navbar .nav-link.active {
+    color: var(--alpine-gold);
+}
+
+.group-member-toggle {
+    background: transparent;
+    border: 0;
+}
+
+.group-member-menu {
+    background: #fff;
+    border: 0;
+    border-radius: 0.35rem;
+    box-shadow: 0 0.55rem 1.25rem rgba(7, 24, 39, 0.22);
+    font-size: 1rem;
+    min-width: 360px;
+    padding: 0.8rem 1.25rem;
+}
+
+.group-member-menu .dropdown-item-text {
+    color: #1f4f76;
+    display: block;
+    font-size: 1.05rem;
+    padding: 0.55rem 0;
+    white-space: nowrap;
+}
+
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+/* nav bar dedign end */
+
+/* Keep visitor count and local time visible above the navigation. */
+.site-status-bar {
+    align-items: center;
+    background: linear-gradient(90deg, var(--alpine-green-dark), var(--alpine-green));
+    color: var(--alpine-snow);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 1.5rem;
+    justify-content: center;
+    min-height: 60px;
+    padding: 0.55rem 1rem;
+    border-bottom: 3px solid var(--alpine-gold);
+}
+
+.site-status-group {
+    align-items: center;
+    display: flex;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+}
+
+.site-status-value {
+    background: #f8f9fa;
+    border-radius: 999px;
+    color: var(--alpine-navy);
+    font-weight: 700;
+    min-width: 7.25rem;
+    padding: 0.32rem 0.75rem;
+    text-align: center;
+}
+
+.site-status-count {
+    background: var(--alpine-gold);
+    min-width: 3.5rem;
+}
+
+/* visitor counter */
+
+/* A fixed, animated footer ticker keeps live information available on every page. */
+.site-ticker {
+    background: var(--alpine-green-dark);
+    bottom: 0;
+    color: var(--alpine-snow);
+    left: 0;
+    overflow: hidden;
+    padding: 0.4rem 0;
+    position: fixed;
+    right: 0;
+    z-index: 1020;
+}
+
+.site-ticker-track {
+    align-items: center;
+    display: flex;
+    gap: 1.5rem;
+    width: max-content;
+    white-space: nowrap;
+}
+
+.ticker-text {
+    display: inline-flex;
+    align-items: center;
+    padding-left: 100%;
+    animation: ticker-scroll 28s linear infinite;
+    letter-spacing: 0.35px;
+}
+
+.site-ticker:hover .ticker-text,
+.site-ticker:focus-within .ticker-text {
+    animation-play-state: paused;
+}
+
+.site-ticker-label {
+    color: var(--alpine-gold);
+    font-weight: 700;
+}
+
+.site-ticker-location {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.6rem;
+}
+
+.site-ticker-news {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.6rem;
+}
+
+.site-ticker-link {
+    color: var(--alpine-sky);
+    font-weight: 700;
+}
+
+.site-ticker .btn-outline-light {
+    border-color: var(--alpine-gold);
+    color: var(--alpine-snow);
+}
+
+.site-ticker .btn-outline-light:hover,
+.site-ticker .btn-outline-light:focus {
+    background: var(--alpine-gold);
+    border-color: var(--alpine-gold);
+    color: var(--alpine-navy);
+}
+
+@keyframes ticker-scroll {
+    from {
+        transform: translateX(100vw);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/* Main home page image slider */
+.hero-image {
+    height: 66vh;
+    min-height: 400px;
+    max-height: 680px;
+    object-fit: cover;
+    filter: brightness(0.7);
+}
+
+.hero-caption {
+    bottom: 14%;
+    left: 10%;
+    max-width: 650px;
+    right: auto;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+.hero-caption h1,
+.hero-caption h2,
+.hero-caption p {
+    color: var(--alpine-snow);
+}
+
+.hero-caption h1,
+.hero-caption h2 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 800;
+}
+
+/* slider end */
+
+/* Shared headings for information sections */
+.section-heading {
+    margin: 0 auto 2rem;
+    max-width: 850px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin-bottom: 0.75rem;
+}
+
+.section-label {
+    color: var(--alpine-green);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.45rem;
+    text-transform: uppercase;
+}
+/* heading end */
+
+/* Short hero banners */
+.page-hero {
+    align-items: center;
+    background-color: var(--alpine-navy);
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    min-height: 330px;
+    overflow: hidden;
+    position: relative;
+}
+
+.page-hero::before {
+    background: linear-gradient(90deg, rgba(7, 24, 39, 0.9), rgba(7, 24, 39, 0.25));
+    content: "";
+    inset: 0;
+    position: absolute;
+    z-index: 1;
+}
+
+.page-hero-video {
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+    position: absolute;
+    width: 100%;
+    z-index: 0;
+}
+
+.page-hero-content {
+    padding-bottom: 3rem;
+    padding-top: 3rem;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-video-toggle {
+    bottom: 1rem;
+    height: 3rem;
+    left: 1rem;
+    position: absolute;
+    width: 3rem;
+    z-index: 3;
+}
+
+.page-hero h1,
+.page-hero p {
+    color: var(--alpine-snow);
+    max-width: 720px;
+}
+
+.page-hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.7rem);
+}
+
+
+.about-hero {
+    background-image: url("../imajes/team-about.jpg");
+}
+
+.styles-hero {
+    background-image: url("../imajes/rock-climbing.jpg");
+}
+
+.history-hero {
+    background-image: url("../imajes/history-overview.webp");
+}
+
+.gallery-hero {
+    background-image: url("../imajes/alpine-expedition.jpg");
+    height: calc(100vh - 8rem);
+    min-height: 560px;
+    width: 100%;
+}
+
+.contact-hero {
+    background-image: url("../imajes/climbers.jpg");
+}
+
+.safety-hero {
+    background-image: url("../imajes/snow-camp.jpg");
+}
+
+/* Bootstrap image cards follow the Eproject card layout */
+.info-card {
+    background-color: #f0f4ef;
+    border: 0;
+    border-radius: 0.65rem;
+    overflow: hidden;
+    position: relative;
+}
+
+.info-card,
+.text-panel,
+.location-panel,
+.contact-panel,
+.topic-link {
+    position: relative;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.info-card:hover,
+.info-card:focus-within,
+.text-panel:hover,
+.text-panel:focus-within,
+.location-panel:hover,
+.location-panel:focus-within,
+.contact-panel:hover,
+.contact-panel:focus-within,
+.topic-link:hover,
+.topic-link:focus {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    z-index: 2;
+}
+
+.info-card .card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+.info-card .card-body {
+    padding: 1.35rem;
+}
+
+.style-gallery-group .card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.style-gallery-group .card-body > .btn {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.info-card .card-text {
+    line-height: 1.75;
+}
+
+.trip-meta {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.8rem;
+    margin-bottom: 0.8rem;
+}
+
+.trip-height {
+    background-color: var(--alpine-green);
+    border-radius: 2rem;
+    color: var(--alpine-snow);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.15rem 0.65rem;
+}
+
+.trip-location {
+    color: #53645d;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.info-card .card-title {
+    color: var(--alpine-green-dark);
+}
+
+.info-card .card-text {
+    color: var(--alpine-ink);
+}
+
+.btn-success {
+    background-color: var(--alpine-green);
+    border-color: var(--alpine-green);
+}
+
+.btn-success:hover,
+.btn-success:focus {
+    background-color: var(--alpine-green-dark);
+    border-color: var(--alpine-green-dark);
+}
+
+.btn-outline-success {
+    border-color: var(--alpine-green);
+    color: var(--alpine-green-dark);
+}
+
+.btn-outline-success:hover,
+.btn-outline-success:focus {
+    background-color: var(--alpine-green);
+    border-color: var(--alpine-green);
+    color: var(--alpine-snow);
+}
+
+/* Mission and learning highlights */
+.feature-band {
+    background-color: var(--alpine-navy);
+    color: #e7eef2;
+}
+
+.feature-band h2,
+.feature-band h3 {
+    color: var(--alpine-snow);
+}
+
+.feature-band .section-heading p:not(.section-label) {
+    color: #d2e0e8;
+}
+
+.feature-band .section-label {
+    color: var(--alpine-sky);
+}
+
+.feature-image {
+    border-radius: 0.8rem;
+    max-height: 360px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.about-image {
+    max-height: 430px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.text-panel,
+.location-panel,
+.contact-panel {
+    background-color: var(--alpine-snow);
+    border-bottom: 4px solid var(--alpine-gold);
+    border-radius: 0.8rem;
+    color: var(--alpine-ink);
+    padding: 1.5rem;
+}
+
+.feature-band .text-panel h2,
+.feature-band .text-panel h3,
+.feature-band .text-panel h4 {
+    color: var(--alpine-green-dark);
+}
+
+.text-panel p:last-child {
+    margin-bottom: 0;
+}
+
+.topic-link {
+    background-color: var(--alpine-snow);
+    border-left: 4px solid var(--alpine-green);
+    border-radius: 0.45rem;
+    display: block;
+    font-weight: 700;
+    height: 100%;
+    padding: 1rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.topic-link:hover,
+.topic-link:focus {
+    background-color: #e1eee8;
+}
+
+/* History timeline and mountain record cards */
+.timeline-list {
+    margin: 0 auto;
+    max-width: 900px;
+}
+
+.timeline-item {
+    border-left: 3px solid var(--alpine-green);
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    grid-template-columns: 90px 1fr;
+    padding: 0 0 1.5rem 1.5rem;
+    position: relative;
+}
+
+.timeline-item::before {
+    background-color: var(--alpine-gold);
+    border: 3px solid var(--alpine-snow);
+    border-radius: 50%;
+    content: "";
+    height: 16px;
+    left: -10px;
+    position: absolute;
+    top: 3px;
+    width: 16px;
+}
+
+.timeline-year,
+.record-number {
+    color: var(--alpine-green);
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.record-number {
+    font-size: 1.8rem;
+}
+
+/* General safety information */
+.guideline-list li {
+    margin-bottom: 0.7rem;
+}
+
+.techniques-image {
+    max-height: 330px;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* Gallery photos and image preview */
+.gallery-image {
+    cursor: pointer;
+}
+
+.gallery-filters .btn.active {
+    background-color: var(--alpine-green);
+    border-color: var(--alpine-green);
+    color: var(--alpine-snow);
+}
+
+.modal-content {
+    background-color: var(--alpine-paper);
+}
+
+/* Contact form, location panel, and map */
+.contact-panel a {
+    font-weight: 700;
+}
+
+.map-frame {
+    border: 2px solid rgba(23, 107, 91, 0.18);
+    border-radius: 0.8rem;
+    box-shadow: 0 0.75rem 1.5rem rgba(7, 24, 39, 0.12);
+    height: 400px;
+    overflow: hidden;
+}
+
+.map-frame iframe {
+    border: 0;
+    height: 100%;
+    width: 100%;
+}
+
+/* Shared Alpine Ascents footer */
+.main-footer {
+    background: linear-gradient(135deg, #082727, #0d4039 62%, #092b2b);
+    color: var(--alpine-snow);
+    overflow: hidden;
+    position: relative;
+}
+
+.main-footer::before {
+    background: radial-gradient(circle, rgba(214, 168, 95, 0.12), transparent 68%);
+    content: "";
+    height: 28rem;
+    pointer-events: none;
+    position: absolute;
+    right: -10rem;
+    top: -13rem;
+    width: 28rem;
+}
+
+.footer-connect {
+    padding-top: clamp(1.25rem, 3vw, 2.25rem);
+    position: relative;
+    z-index: 1;
+}
+
+.footer-connect-panel {
+    background:
+        linear-gradient(110deg, rgba(5, 28, 27, 0.94), rgba(8, 54, 46, 0.86)),
+        url("../imajes/mountain-hero.jpg") center 46% / cover;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 1.5rem;
+    box-shadow: 0 1.5rem 3.5rem rgba(0, 0, 0, 0.24);
+    overflow: hidden;
+    padding: clamp(1.25rem, 4vw, 3rem);
+}
+
+.footer-connect-image {
+    aspect-ratio: 4 / 3;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 1rem;
+    box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.25);
+    object-fit: cover;
+    width: 100%;
+}
+
+.footer-connect-copy {
+    margin-inline: auto;
+    max-width: 42rem;
+}
+
+.footer-connect-eyebrow {
+    color: var(--alpine-gold);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.footer-connect-title {
+    color: var(--alpine-snow);
+    font-size: clamp(1.8rem, 3.8vw, 3.1rem);
+    line-height: 1.08;
+    margin-bottom: 1rem;
+}
+
+.footer-connect-copy .footer-text {
+    color: #e0e9e4;
+    margin: 0 auto 1.5rem;
+    max-width: 32rem;
+}
+
+.main-footer > .container {
+    position: relative;
+    z-index: 1;
+}
+
+.main-footer > .container.py-5 > .row > [class*="col-"] {
+    padding: 0.8rem 1rem;
+}
+
+.main-footer h4,
+.main-footer h5 {
+    align-items: center;
+    color: var(--alpine-snow);
+    display: flex;
+    font-weight: 700;
+    gap: 0.7rem;
+    margin-bottom: 1rem;
+}
+
+.main-footer h4::after,
+.main-footer h5::after {
+    background: var(--alpine-gold);
+    content: "";
+    height: 2px;
+    width: 1.6rem;
+}
+
+.footer-logo {
+    color: var(--alpine-snow);
+    font-size: clamp(1.65rem, 3vw, 2rem);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-shadow: 0 3px 18px rgba(0, 0, 0, 0.25);
+}
+
+.footer-logo span,
+.footer-heading {
+    color: var(--alpine-gold);
+}
+
+.footer-text {
+    color: #c6d5df;
+    line-height: 1.7;
+}
+
+.footer-text a,
+.social-links a,
+.footer-links a {
+    color: #c6d5df;
+    text-decoration: none;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.footer-text a:hover,
+.social-links a:hover,
+.footer-links a:hover,
+.footer-text a:focus,
+.social-links a:focus,
+.footer-links a:focus {
+    color: var(--alpine-sky);
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.social-links a {
+    align-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 0.85rem;
+    display: inline-flex;
+    flex-direction: column-reverse;
+    gap: 0.2rem;
+    min-width: 5rem;
+    padding: 0.45rem 0.8rem;
+}
+
+.social-icon {
+    flex: 0 0 auto;
+    height: 1.1rem;
+    width: 1.1rem;
+}
+
+.social-links a:hover,
+.social-links a:focus {
+    background: var(--alpine-green);
+    border-color: var(--alpine-gold);
+    transform: translateY(-2px);
+}
+
+.footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 0.65rem;
+}
+
+.footer-links a:hover,
+.footer-links a:focus {
+    padding-left: 0.2rem;
+}
+
+.subscribe-btn {
+    background-color: var(--alpine-gold);
+    border-color: var(--alpine-gold);
+    border-radius: 999px;
+    color: #102b27;
+    font-weight: 600;
+    padding: 0.7rem 1.35rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.subscribe-btn:hover,
+.subscribe-btn:focus {
+    background-color: #f0c77e;
+    border-color: #f0c77e;
+    color: #102b27;
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    background:
+        linear-gradient(90deg, rgba(5, 28, 27, 0.88), rgba(8, 46, 39, 0.72)),
+        url("../imajes/gallery-ridge-sunrise.jpg") center 56% / cover;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: #f1f5f2;
+    position: relative;
+    z-index: 1;
+}
+
+.footer-bottom .row {
+    align-items: center;
+}
+

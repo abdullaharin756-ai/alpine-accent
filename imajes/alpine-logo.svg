@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 100" role="img" aria-labelledby="title">
+  <title id="title">Alpine Ascents mountain logo</title>
+  <circle cx="51" cy="50" r="44" fill="#071827" stroke="#d6a85f" stroke-width="3"/>
+  <circle cx="72" cy="29" r="9" fill="#d6a85f"/>
+  <path d="m17 73 25-35 15 20 17-31 31 46H17Z" fill="#69c5ef"/>
+  <path d="m35 73 21-27 12 16 8-12 21 23H35Z" fill="#176b5b"/>
+  <path d="m42 38 7 11-8-4-6 7 7-14Zm27-10 8 13-8-5-7 8 7-16Z" fill="#fff"/>
+  <path d="M124 28h3v49h-3z" fill="#d6a85f"/>
+  <text x="145" y="51" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing="3">ALPINE</text>
+  <path d="M146 61h172" stroke="#d6a85f" stroke-width="2" opacity=".8"/>
+  <text x="145" y="84" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" letter-spacing="6">ASCENTS</text>
+</svg>
