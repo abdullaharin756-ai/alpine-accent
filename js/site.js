@@ -3,45 +3,6 @@ var ticker = document.createElement("section");
 ticker.className = "site-ticker";
 ticker.setAttribute("aria-label", "Mountain news and location");
 
-var navbarMenus = document.querySelectorAll(".navbar-nav");
-
-navbarMenus.forEach(function (navbarMenu) {
-    if (navbarMenu.querySelector(".group-member-dropdown")) {
-        return;
-    }
-
-    var dropdownItem = document.createElement("li");
-    dropdownItem.className = "nav-item dropdown group-member-dropdown";
-
-    var dropdownToggle = document.createElement("button");
-    dropdownToggle.className = "nav-link dropdown-toggle group-member-toggle";
-    dropdownToggle.type = "button";
-    dropdownToggle.setAttribute("data-bs-toggle", "dropdown");
-    dropdownToggle.setAttribute("aria-expanded", "false");
-    dropdownToggle.textContent = "Group Member";
-
-    var dropdownMenu = document.createElement("div");
-    dropdownMenu.className = "dropdown-menu group-member-menu";
-
-    var members = [
-        "Rehan Irfan - ID1728704",
-        "Muhammad Abdullah - ID1728691",
-        "Muhammad Ahmed Raza - ID1728695",
-        "Syed Muhammad Hussain Raza - ID1728698"
-    ];
-
-    members.forEach(function (member) {
-        var memberName = document.createElement("span");
-        memberName.className = "dropdown-item-text";
-        memberName.textContent = member;
-        dropdownMenu.appendChild(memberName);
-    });
-
-    dropdownItem.appendChild(dropdownToggle);
-    dropdownItem.appendChild(dropdownMenu);
-    navbarMenu.appendChild(dropdownItem);
-});
-
 var tickerTrack = document.createElement("div");
 tickerTrack.className = "ticker-text site-ticker-track";
 tickerTrack.id = "datetime";
