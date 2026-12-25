@@ -1,51 +1,22 @@
-// Add one shared live ticker so every page exposes date, time, and optional location.
-var ticker = document.createElement("section");
-ticker.className = "site-ticker";
-ticker.setAttribute("aria-label", "Mountain news and location");
+// Shared mountain news and location ticker.
+document.body.insertAdjacentHTML("beforeend", `
+<section class="site-ticker" aria-label="Mountain news and location">
+  <div class="ticker-text site-ticker-track" id="datetime" aria-live="off">
+    <span class="site-ticker-news">
+      <span class="site-ticker-label">Mountain News:</span>
+      <span id="ticker-news">Check weather and avalanche forecasts before every high-altitude climb</span>
+    </span>
+    <span class="site-ticker-location">
+      <span class="site-ticker-label">Location:</span>
+      <span id="ticker-location" aria-live="polite">Not shared</span>
+      <button class="btn btn-sm btn-outline-light" id="ticker-location-button" type="button">Share my location</button>
+    </span>
+  </div>
+</section>`);
 
-var tickerTrack = document.createElement("div");
-tickerTrack.className = "ticker-text site-ticker-track";
-tickerTrack.id = "datetime";
-tickerTrack.setAttribute("aria-live", "off");
-
-var newsGroup = document.createElement("span");
-newsGroup.className = "site-ticker-news";
-
-var newsLabel = document.createElement("span");
-newsLabel.className = "site-ticker-label";
-newsLabel.textContent = "Mountain News:";
-newsGroup.appendChild(newsLabel);
-
-var tickerNews = document.createElement("span");
-tickerNews.id = "ticker-news";
-tickerNews.textContent = "Check weather and avalanche forecasts before every high-altitude climb";
-newsGroup.appendChild(tickerNews);
-tickerTrack.appendChild(newsGroup);
-
-var locationGroup = document.createElement("span");
-locationGroup.className = "site-ticker-location";
-
-var locationLabel = document.createElement("span");
-locationLabel.className = "site-ticker-label";
-locationLabel.textContent = "Location:";
-locationGroup.appendChild(locationLabel);
-
-var tickerLocation = document.createElement("span");
-tickerLocation.id = "ticker-location";
-tickerLocation.setAttribute("aria-live", "polite");
-tickerLocation.textContent = "Not shared";
-locationGroup.appendChild(tickerLocation);
-
-var tickerLocationButton = document.createElement("button");
-tickerLocationButton.className = "btn btn-sm btn-outline-light";
-tickerLocationButton.id = "ticker-location-button";
-tickerLocationButton.type = "button";
-tickerLocationButton.textContent = "Share my location";
-locationGroup.appendChild(tickerLocationButton);
-tickerTrack.appendChild(locationGroup);
-ticker.appendChild(tickerTrack);
-document.body.appendChild(ticker);
-
+var tickerNews = document.getElementById("ticker-news");
+var tickerLocation = document.getElementById("ticker-location");
+var tickerLocationButton = document.getElementById("ticker-location-button");
 var mountainNews = [
     "Check weather and avalanche forecasts before every high-altitude climb",
     "Carry the right gear, navigation tools, and emergency supplies",
@@ -54,59 +25,30 @@ var mountainNews = [
     "Leave no trace and protect mountain habitats"
 ];
 
-var newsIndex = 0;
-
-window.setInterval(function () {
-    newsIndex = (newsIndex + 1) % mountainNews.length;
-    tickerNews.textContent = mountainNews[newsIndex];
+setInterval(function () {
+    tickerNews.textContent = mountainNews[Math.floor(Math.random() * mountainNews.length)];
 }, 5000);
 
-// Request location only after an explicit click, then provide an OpenStreetMap link.
-if (tickerLocationButton) {
-    tickerLocationButton.addEventListener("click", function () {
-        if (!navigator.geolocation) {
-            tickerLocation.textContent = "Location is not supported by this browser.";
-            return;
-        }
+tickerLocationButton.addEventListener("click", function () {
+    if (!navigator.geolocation) {
+        tickerLocation.textContent = "Location is not supported.";
+        return;
+    }
 
-        tickerLocationButton.disabled = true;
-        tickerLocation.textContent = "Waiting for location permission...";
-
-        navigator.geolocation.getCurrentPosition(
-            function (position) {
-                var latitude = position.coords.latitude;
-                var longitude = position.coords.longitude;
-                var coordinates = latitude.toFixed(4) + ", " + longitude.toFixed(4);
-                var mapLink = document.createElement("a");
-
-                tickerLocation.textContent = coordinates;
-                mapLink.className = "site-ticker-link";
-                mapLink.href = "https://www.openstreetmap.org/?mlat="
-                    + latitude + "&mlon=" + longitude + "#map=15/" + latitude + "/" + longitude;
-                mapLink.target = "_blank";
-                mapLink.rel = "noopener noreferrer";
-                mapLink.textContent = "View map";
-                tickerLocation.appendChild(document.createTextNode(" "));
-                tickerLocation.appendChild(mapLink);
-                tickerLocationButton.disabled = false;
-            },
-            function (error) {
-                if (error.code === error.PERMISSION_DENIED) {
-                    tickerLocation.textContent = "Location permission was denied.";
-                } else if (error.code === error.POSITION_UNAVAILABLE) {
-                    tickerLocation.textContent = "Location is currently unavailable.";
-                } else if (error.code === error.TIMEOUT) {
-                    tickerLocation.textContent = "The location request timed out.";
-                } else {
-                    tickerLocation.textContent = "The browser could not find your location.";
-                }
-
-                tickerLocationButton.disabled = false;
-            },
-            { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
-        );
+    tickerLocation.textContent = "Waiting for permission...";
+    navigator.geolocation.getCurrentPosition(function (position) {
+        var lat = position.coords.latitude.toFixed(4);
+        var lon = position.coords.longitude.toFixed(4);
+        tickerLocation.innerHTML = lat + ", " + lon
+            + ' <a class="site-ticker-link" target="_blank" rel="noopener noreferrer"'
+            + ' href="https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lon + '#map=15/' + lat + '/' + lon
+            + '">View map</a>';
+    }, function (error) {
+        tickerLocation.textContent = error.code === 1
+            ? "Location permission was denied."
+            : "Location is unavailable.";
     });
-}
+});
 
 // Count and store website visits in browser local storage.
 var visitorCount = document.getElementById("count")
