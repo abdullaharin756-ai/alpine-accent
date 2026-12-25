@@ -175,9 +175,6 @@ if (locationButton) {
     });
 }
 
-// Filter the gallery cards by their selected category.
-var galleryFilters = document.querySelectorAll("[data-gallery-filter]");
-
 // Let visitors pause or resume the decorative gallery hero video.
 var galleryHeroVideo = document.getElementById("galleryHeroVideo");
 var galleryHeroVideoToggle = document.getElementById("galleryHeroVideoToggle");
@@ -207,24 +204,6 @@ if (galleryHeroVideo && galleryHeroVideoToggle) {
 
     updateGalleryHeroVideoToggle();
 }
-
-galleryFilters.forEach(function (button) {
-    button.addEventListener("click", function () {
-        var selectedCategory = button.getAttribute("data-gallery-filter");
-        var galleryItems = document.querySelectorAll(".gallery-item");
-
-        galleryFilters.forEach(function (filterButton) {
-            filterButton.classList.remove("active");
-        });
-
-        button.classList.add("active");
-
-        galleryItems.forEach(function (item) {
-            var itemCategory = item.getAttribute("data-category");
-            item.hidden = selectedCategory !== "all" && selectedCategory !== itemCategory;
-        });
-    });
-});
 
 // Show the selected photograph and caption in the Bootstrap gallery modal.
 var galleryModal = document.getElementById("galleryModal");

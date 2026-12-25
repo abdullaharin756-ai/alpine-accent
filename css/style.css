@@ -566,11 +566,6 @@ a:focus {
     cursor: pointer;
 }
 
-.gallery-filters .btn.active {
-    background-color: var(--alpine-green);
-    border-color: var(--alpine-green);
-    color: var(--alpine-snow);
-}
 
 .modal-content {
     background-color: var(--alpine-paper);
